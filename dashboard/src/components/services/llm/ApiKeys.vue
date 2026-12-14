@@ -513,6 +513,10 @@ const revokeText = __(
 			@next="page++"
 			@last="page = pageCount"
 		/>
+
+		<p v-if="apiKeys.length" class="mt-3 text-p-xs text-ink-gray-5">
+			{{ __('Revoked keys leave this list 65 days after they are revoked.') }}
+		</p>
 	</section>
 
 	<Dialog v-model="helpOpen" :title="__('How to call the models')" size="2xl">
