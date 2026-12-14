@@ -482,6 +482,15 @@ class TestAITrialKey(IntegrationTestCase):
 		self.grove.get_figures.assert_called_once_with("TEAM-00002", timeout=(3, 5))
 		self.assertEqual(credits, {"state": "Active", "window": "Monthly", "cap": 10, "spent": 4})
 
+	def test_a_converted_key_grove_no_longer_lists_shows_no_credit_and_logs_nothing(self):
+		self.held("Converted")
+		self.grove.get_figures.return_value = {"keys": [{"name": "other", "cap": 1, "month_spent": 1}]}
+
+		with patch(f"{MODULE}.frappe.log_error") as log_error:
+			self.assertIsNone(AITrialKey.get_server_credits("vm-credits"))
+
+		log_error.assert_not_called()
+
 	def test_a_revoked_key_reads_ended_without_a_call(self):
 		self.held("Revoked")
 		balance = self.enterContext(patch(f"{MODULE}.get_key_balance"))

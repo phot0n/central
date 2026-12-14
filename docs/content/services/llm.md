@@ -110,6 +110,8 @@ You cannot undo this.
 
 Apps that use the key stop working in a few minutes. The cap of the key becomes free for another key.
 
+The **API keys** tab shows a revoked key for 65 days. After that, the key is not shown.
+
 ## Log prompts and outputs
 
 Click the **Settings** tab. Turn on **Log prompts and outputs** to keep the prompts and the model replies. Support can then look into a failed request. This is off until you turn it on.

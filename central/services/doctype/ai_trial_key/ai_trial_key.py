@@ -205,7 +205,11 @@ class AITrialKey(Document):
 		try:
 			if key.status == "Converted":
 				figures = GroveClient.from_settings().get_figures(key.team, timeout=(3, 5))
-				row = next(row for row in figures["keys"] if row["name"] == key.grove_key)
+				row = next((row for row in figures["keys"] if row["name"] == key.grove_key), None)
+				# Grove stops listing a key 65 days after it is revoked.
+				if not row:
+					return {}
+
 				# Grove refuses a hand-over between teams of one cap window, and the trial team's is Total.
 				return {
 					"state": "Active",
